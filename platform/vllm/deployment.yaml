@@ -42,7 +42,7 @@ spec:
             - --gpu-memory-utilization
             - $(GPU_MEMORY_UTILIZATION)
           ports:
-            - containerPort: 8003
+            - containerPort: 8000
           resources:
             limits:
               nvidia.com/gpu: 1
