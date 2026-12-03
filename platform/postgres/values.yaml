@@ -1,0 +1,7 @@
+fullnameOverride: postgres
+cluster:
+  instances: 1
+  enablePDB: false
+  initdb:
+    database: litellm
+    owner: litellm
