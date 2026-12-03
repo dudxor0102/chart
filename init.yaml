@@ -6,7 +6,7 @@ metadata:
 spec:
   project: default
   source:
-    repoURL: https://github.com/ORG/gitops.git
+    repoURL: https://github.com/dudxor0102/chart.git
     targetRevision: main
     path: platform
     directory:

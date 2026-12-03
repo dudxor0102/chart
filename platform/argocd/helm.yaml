@@ -13,7 +13,7 @@ spec:
         releaseName: argocd
         valueFiles:
           - $values/platform/argocd/values.yaml
-    - repoURL: https://github.com/ORG/gitops.git
+    - repoURL: https://github.com/dudxor0102/chart.git
       targetRevision: main
       ref: values
   destination:
