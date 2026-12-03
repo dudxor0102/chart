@@ -1,0 +1,16 @@
+image:
+  registry: cgr.dev
+  repository: chainguard/minio
+  tag: latest
+args:
+  - server
+  - /bitnami/minio/data
+console:
+  enabled: false
+global:
+  security:
+    allowInsecureImages: true
+auth:
+  existingSecret: minio-auth
+persistence:
+  size: 10Gi

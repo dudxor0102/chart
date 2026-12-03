@@ -1,6 +1,12 @@
 configs:
   params:
     server.insecure: true
+  repositories:
+    bitnamicharts:
+      type: helm
+      name: bitnamicharts
+      url: registry-1.docker.io/bitnamicharts
+      enableOCI: "true"
 server:
   ingress:
     enabled: true
