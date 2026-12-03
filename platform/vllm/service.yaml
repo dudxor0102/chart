@@ -3,9 +3,11 @@ kind: Service
 metadata:
   name: vllm-server
 spec:
+  type: NodePort
   selector:
     app: vllm-server
   ports:
     - name: http
       port: 8003
       targetPort: 8000
+      nodePort: 30803
