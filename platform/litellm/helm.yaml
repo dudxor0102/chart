@@ -1,33 +1,44 @@
-apiVersion: argoproj.io/v1alpha1
-kind: Application
-metadata:
-  name: litellm
-  namespace: argocd
-spec:
-  project: default
-  destination:
-    server: https://kubernetes.default.svc
-    namespace: litellm
-  sources:
-    - repoURL: ghcr.io/berriai/litellm/chart
-      chart: litellm
-      targetRevision: 1.0.0
-      helm:
-        releaseName: litellm
-        valueFiles:
-          - $values/platform/litellm/values.yaml
-    - repoURL: https://github.com/dudxor0102/chart.git
-      targetRevision: master
-      ref: values
-  syncPolicy:
-    automated:
-      prune: true
-      selfHeal: true
-    syncOptions:
-      - CreateNamespace=true
-    retry:
-      limit: 5
-      backoff:
-        duration: 30s
-        factor: 2
-        maxDuration: 5m
+database:
+  writer:
+    host: postgres-rw.postgres.svc.cluster.local
+    dbname: litellm
+    passwordSecret:
+      name: litellm-db
+migrationJob:
+  hooks:
+    helm:
+      enabled: false
+    argocd:
+      enabled: true
+gateway:
+  replicaCount: 1
+  hpa:
+    enabled: false
+  resources:
+    requests:
+      cpu: 500m
+      memory: 1Gi
+    limits:
+      memory: 2Gi
+  service:
+    type: NodePort
+  config:
+    proxy_config:
+      model_list:
+        - model_name: qwen3-8b
+          litellm_params:
+            model: hosted_vllm/qwen3-8b
+            api_base: http://vllm-server.default.svc.cluster.local:8003/v1
+            api_key: none
+backend:
+  replicaCount: 1
+  hpa:
+    enabled: false
+  resources:
+    requests:
+      cpu: 250m
+      memory: 1Gi
+    limits:
+      memory: 2Gi
+ui:
+  enabled: false
