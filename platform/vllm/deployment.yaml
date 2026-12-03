@@ -41,6 +41,7 @@ spec:
             - "8000"
             - --gpu-memory-utilization
             - $(GPU_MEMORY_UTILIZATION)
+            - --max-model-len=$(MAX_MODEL_LEN)
           ports:
             - containerPort: 8000
           resources:
