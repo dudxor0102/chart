@@ -77,3 +77,16 @@ argocd app get $APP --hard-refresh
 
 argocd app sync $APP
 ```
+
+## 3. Node 설정
+
+```bash
+# 추가
+kubectl label node <node> node-role.kubernetes.io/gpu=
+
+# 삭제
+kubectl label node <node> node-role.kubernetes.io/gpu-
+
+kubectl get nodes
+```
+
