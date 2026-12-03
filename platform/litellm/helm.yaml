@@ -1,0 +1,33 @@
+apiVersion: argoproj.io/v1alpha1
+kind: Application
+metadata:
+  name: litellm
+  namespace: argocd
+spec:
+  project: default
+  destination:
+    server: https://kubernetes.default.svc
+    namespace: litellm
+  sources:
+    - repoURL: ghcr.io/berriai/litellm/chart
+      chart: litellm
+      targetRevision: 1.0.0
+      helm:
+        releaseName: litellm
+        valueFiles:
+          - $values/platform/litellm/values.yaml
+    - repoURL: https://github.com/dudxor0102/chart.git
+      targetRevision: master
+      ref: values
+  syncPolicy:
+    automated:
+      prune: true
+      selfHeal: true
+    syncOptions:
+      - CreateNamespace=true
+    retry:
+      limit: 5
+      backoff:
+        duration: 30s
+        factor: 2
+        maxDuration: 5m

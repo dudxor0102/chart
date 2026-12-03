@@ -1,0 +1,36 @@
+image:
+  tag: v1.109.5
+monolith:
+  enabled: true
+database:
+  writer:
+    host: postgres-rw.postgres.svc.cluster.local
+    dbname: litellm
+    passwordSecret:
+      name: litellm-db
+migrationJob:
+  hooks:
+    helm:
+      enabled: false
+    argocd:
+      enabled: true
+gateway:
+  replicaCount: 1
+  hpa:
+    enabled: false
+  resources:
+    requests:
+      cpu: 500m
+      memory: 1Gi
+    limits:
+      memory: 2Gi
+  service:
+    type: NodePort
+  config:
+    proxy_config:
+      model_list:
+        - model_name: qwen3-8b
+          litellm_params:
+            model: hosted_vllm/qwen3-8b
+            api_base: http://vllm-server.default.svc.cluster.local:8003/v1
+            api_key: none

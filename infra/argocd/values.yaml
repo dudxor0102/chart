@@ -7,6 +7,11 @@ configs:
       name: bitnamicharts
       url: registry-1.docker.io/bitnamicharts
       enableOCI: "true"
+    litellm:
+      type: helm
+      name: litellm
+      url: ghcr.io/berriai/litellm/chart
+      enableOCI: "true"
 server:
   ingress:
     enabled: true
