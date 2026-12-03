@@ -48,3 +48,32 @@ helm get values argocd -n argocd -o yaml  # 사용한 values 값을 yaml 형식�
 ```bash
 docker pull <alias>/<chart-name> --untar
 ```
+
+## 2. Kubernetes Synchronize
+
+- kube native
+
+```bash
+APP=minio   # 대상 앱 이름
+
+# 1) 캐시를 무시하고 Git과 Helm 차트를 다시 읽게 함 (hard refresh)
+kubectl annotate application $APP -n argocd argocd.argoproj.io/refresh=hard --overwrite
+
+# 2) sync 실행
+kubectl patch application $APP -n argocd --type merge \
+  -p '{"operation":{"initiatedBy":{"username":"admin"},"sync":{}}}'
+
+# 3) 결과 확인
+kubectl get application $APP -n argocd \
+  -o jsonpath='{.status.sync.status}{" / "}{.status.health.status}{"\n"}{.status.operationState.message}{"\n"}'
+```
+
+- argocd cli
+
+```bash
+APP=minio
+
+argocd app get $APP --hard-refresh
+
+argocd app sync $APP
+```
