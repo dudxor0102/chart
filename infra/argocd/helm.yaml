@@ -15,7 +15,7 @@ spec:
       helm:
         releaseName: argocd
         valueFiles:
-          - $values/platform/argocd/values.yaml
+          - $values/infra/argocd/values.yaml
     - repoURL: https://github.com/dudxor0102/chart.git
       targetRevision: master
       ref: values
