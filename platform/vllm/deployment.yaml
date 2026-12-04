@@ -2,6 +2,7 @@ apiVersion: apps/v1
 kind: Deployment
 metadata:
   name: vllm-server
+  namespace: vllm
   labels:
     app: vllm-server
 spec:
@@ -41,18 +42,33 @@ spec:
             - "8000"
             - --gpu-memory-utilization
             - $(GPU_MEMORY_UTILIZATION)
-            - --max-model-len=$(MAX_MODEL_LEN)
+            - --max-model-len
+            - $(MAX_MODEL_LEN)
           ports:
             - containerPort: 8000
           resources:
+            requests:
+              cpu: "4"
+              memory: 16Gi
             limits:
               nvidia.com/gpu: 1
+          startupProbe:
+            httpGet:
+              path: /health
+              port: 8000
+            periodSeconds: 10
+            failureThreshold: 60
           readinessProbe:
             httpGet:
               path: /health
               port: 8000
-            initialDelaySeconds: 60
             periodSeconds: 10
+          livenessProbe:
+            httpGet:
+              path: /health
+              port: 8000
+            periodSeconds: 30
+            failureThreshold: 3
           volumeMounts:
             - name: models
               mountPath: /models
