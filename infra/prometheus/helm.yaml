@@ -1,7 +1,7 @@
 apiVersion: argoproj.io/v1alpha1
 kind: Application
 metadata:
-  name: kube-prometheus-stack
+  name: prometheus
   namespace: argocd
 spec:
   project: default
@@ -15,7 +15,7 @@ spec:
       helm:
         releaseName: kube-prometheus-stack
         valueFiles:
-          - $values/platform/kube-prometheus-stack/values.yaml
+          - $values/platform/prometheus/values.yaml
     - repoURL: https://github.com/dudxor0102/chart.git
       targetRevision: master
       ref: values
