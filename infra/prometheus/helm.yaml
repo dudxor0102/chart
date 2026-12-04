@@ -15,7 +15,7 @@ spec:
       helm:
         releaseName: kube-prometheus-stack
         valueFiles:
-          - $values/platform/prometheus/values.yaml
+          - $values/infra/prometheus/values.yaml
     - repoURL: https://github.com/dudxor0102/chart.git
       targetRevision: master
       ref: values
